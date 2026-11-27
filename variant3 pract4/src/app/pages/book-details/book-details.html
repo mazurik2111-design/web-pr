@@ -1,0 +1,35 @@
+<section class="page">
+  @if (book) {
+    <p class="label">Інформація про книгу</p>
+
+    <article class="detail-card">
+      <div class="book-cover">{{ book.id }}</div>
+
+      <div>
+
+        <h1>{{ book.title }}</h1>
+        <p><strong>Автор:</strong>{{ book.author }}</p>
+
+        <p><strong>Кількість сторінок:</strong>{{ book.pages }}</p>
+
+        <a routerLink="/books" class="back-link">Повернутися до списку</a>
+
+      </div>
+
+    </article>
+
+  } @else {
+
+    <div class="not-found">
+
+      <h1>Книгу не знайдено</h1>
+
+      <p>Книги з таким ID немає в бібліотеці.</p>
+
+      <a routerLink="/books" class="main-button">Повернутися до книг</a>
+
+    </div>
+
+  }
+
+</section>

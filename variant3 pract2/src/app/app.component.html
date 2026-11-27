@@ -1,0 +1,29 @@
+<h1>Студенти групи</h1>
+
+<div *ngFor="let student of students; let i = index" class="student" [ngClass]="{ high: student.grade >= 10, medium: student.grade >= 7 && student.grade <= 9,
+    low: student.grade <= 6 }">
+
+  <h3>{{ student.name }}</h3>
+
+  <p>Вік: {{ student.age }}</p>
+  <p>Середня оцінка: {{ student.grade }}</p>
+
+  <p *ngIf="student.grade >= 10"> Відмінний результат</p>
+
+  <button (click)="deleteStudent(i)"> Видалити</button>
+</div>
+
+<h2>Додати студента</h2>
+
+<label>Ім’я:</label>
+<input type="text" [(ngModel)]="newName" placeholder="Введіть ім’я" />
+
+<label>Вік:</label>
+<input type="number" [(ngModel)]="newAge" placeholder="Введіть вік" />
+
+<label>Середня оцінка:</label>
+<input type="number" [(ngModel)]="newGrade" placeholder="Введіть оцінку" min="1" max="12" />
+
+<button (click)="addStudent()" [disabled]="newName.trim() === '' || newAge === null || newGrade === null"> Додати студента</button>
+
+<p>Всього студентів: {{ students.length }}</p>

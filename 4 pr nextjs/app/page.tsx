@@ -1,0 +1,4 @@
+import Link from 'next/link';
+export default function Home() {
+  return <section className="hero"><div className="hero-content"><span className="eyebrow">ВІДКРИЙ СВІТ КНИГ</span><h1>Твоя наступна<br/><span>улюблена книга</span></h1><p>Знаходь цікаві книги, досліджуй каталог та залишай заявку на читання в нашій електронній бібліотеці.</p><div className="buttons"><Link className="button" href="/catalog">Переглянути каталог ↗</Link><Link className="button secondary" href="/form">Залишити заявку</Link></div></div><div className="book-art"><div className="book book1"><span>THE<br/>ART OF<br/>READING</span></div><div className="book book2"><span>IDEAS<br/>THAT<br/>MATTER</span></div><div className="book book3"><span>THE<br/>BOOK<br/>OF LIFE</span></div><div className="circle">Читайте<br/>більше ✦</div></div></section>
+}
